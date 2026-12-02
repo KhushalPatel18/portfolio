@@ -38,7 +38,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" className="relative">
       <body
         className={`${orbitron.variable} ${poppins.variable} ${spaceGrotesk.variable} antialiased bg-brand-black text-brand-white relative`}
       >

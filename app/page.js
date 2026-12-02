@@ -1,23 +1,19 @@
-"use client";
-import dynamic from "next/dynamic";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
+import Skills from "@/components/Skills";
 import Projects from "@/components/Projects";
 import Experience from "@/components/Experience";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
-
-// Dynamically import heavy 3D components
-const ThreeBackground = dynamic(() => import("@/components/ThreeBackground"), { ssr: false });
-const Skills = dynamic(() => import("@/components/Skills"), { ssr: false });
+import ClientBackground from "@/components/ClientBackground";
 
 export default function Home() {
   return (
     <SmoothScroll>
-      <main className="relative min-h-screen text-brand-white selection:bg-brand-cyan selection:text-brand-black overflow-hidden">
-        <ThreeBackground />
+      <main className="relative min-h-screen text-brand-white selection:bg-brand-cyan selection:text-brand-black overflow-x-clip">
+        <ClientBackground />
         <Navbar />
         <Hero />
         <About />

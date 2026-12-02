@@ -1,39 +1,19 @@
 "use client";
-import { Canvas } from "@react-three/fiber";
-import { MeshDistortMaterial, Sphere, Float } from "@react-three/drei";
+import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
-import { Suspense } from "react";
+import { useInViewport } from "@/hooks/useInViewport";
 
-const Hero3D = () => {
-    return (
-        <Canvas camera={{ position: [0, 0, 3] }}>
-            <Suspense fallback={null}>
-                <ambientLight intensity={0.5} />
-                <directionalLight position={[2, 5, 2]} intensity={1} color="#00f3ff" />
-                <Float speed={2} rotationIntensity={1} floatIntensity={1}>
-                    <Sphere args={[1, 100, 200]} scale={1.2}>
-                        <MeshDistortMaterial
-                            color="#220033"
-                            attach="material"
-                            distort={0.5}
-                            speed={2}
-                            roughness={0}
-                            metalness={0.8}
-                        />
-                    </Sphere>
-                </Float>
-            </Suspense>
-        </Canvas>
-    );
-};
+const Hero3D = dynamic(() => import("@/components/Hero3D"), { ssr: false });
 
 const Hero = () => {
+    const { ref, inView } = useInViewport({ rootMargin: "200px", initialInView: true });
+
     return (
-        <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden z-10 pt-20 md:pt-0">
+        <section ref={ref} className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden z-10 pt-20 md:pt-0">
 
             {/* 3D Element Layer - Absolute positioned to be behind/interact with text */}
             <div className="absolute inset-0 z-[-1] opacity-60">
-                <Hero3D />
+                <Hero3D active={inView} />
             </div>
 
             <div className="container mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-12 items-center min-h-screen py-12 md:py-0">
@@ -109,6 +89,8 @@ const Hero = () => {
                                 <img
                                     src="/myDP.jpeg"
                                     alt="Khushal Patel"
+                                    fetchPriority="high"
+                                    decoding="async"
                                     className="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
                                 />
                             </div>

@@ -1,32 +1,14 @@
 "use client";
+import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
-import { Canvas } from "@react-three/fiber";
-import { Float, Cylinder, MeshDistortMaterial } from "@react-three/drei";
-import { useState, Suspense } from "react";
+import { useState } from "react";
 import { FaPaperPlane } from "react-icons/fa";
+import { useInViewport } from "@/hooks/useInViewport";
 
-const FloatingMail = () => {
-    return (
-        <Canvas camera={{ position: [0, 0, 5] }}>
-            <Suspense fallback={null}>
-                <ambientLight intensity={0.5} />
-                <directionalLight position={[2, 5, 2]} intensity={1} color="#bc13fe" />
-                <Float speed={2} rotationIntensity={1} floatIntensity={1}>
-                    <Cylinder args={[1, 1, 0.2, 32]} rotation={[1.5, 0, 0]}>
-                        <meshStandardMaterial color="#00f3ff" wireframe />
-                    </Cylinder>
-                    {/* Represents an envelope shape roughly or a futuristic disc */}
-                    <mesh position={[0, 0, 0.1]}>
-                        <boxGeometry args={[1.4, 0.8, 0.1]} />
-                        <MeshDistortMaterial color="#bc13fe" speed={2} distort={0.3} />
-                    </mesh>
-                </Float>
-            </Suspense>
-        </Canvas>
-    )
-}
+const FloatingMail = dynamic(() => import("@/components/FloatingMail"), { ssr: false });
 
 const Contact = () => {
+    const { ref: mailRef, inView: mailInView, hasEntered: mailEntered } = useInViewport({ rootMargin: "500px" });
     const [formData, setFormData] = useState({
         name: "",
         email: "",
@@ -136,8 +118,8 @@ const Contact = () => {
                 </motion.div>
 
                 {/* 3D Element & Info */}
-                <div className="h-[400px] w-full relative hidden md:block">
-                    <FloatingMail />
+                <div ref={mailRef} className="h-[400px] w-full relative hidden md:block">
+                    {mailEntered && <FloatingMail active={mailInView} />}
                 </div>
 
             </div>

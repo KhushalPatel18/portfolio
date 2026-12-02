@@ -5,25 +5,25 @@ import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
 
 const projects = [
     {
-        title: "Phantom Arena",
-        category: "Gaming Tournament Platform",
+        title: "RetinaSight",
+        category: "AI Diabetic Retinopathy Detection",
         image: "/project1.png",
-        tech: ["Next.js", "Node.js", "MongoDB", "Socket.io"],
-        links: { github: "https://github.com/KhushalPatel18/Phantom-Arena", live: "https://phantom-arena.vercel.app/" }
+        tech: ["Python", "PyTorch", "FastAPI", "React", "Docker"],
+        links: { github: "https://github.com/kri6228/RetinaSight", live: "https://retina-sight.vercel.app/" }
+    },
+    {
+        title: "MandiVision",
+        category: "Crop Price Prediction Platform",
+        image: "/project2.png",
+        tech: ["React", "Python", "Machine Learning", "Node.js", "MongoDB"],
+        links: { github: "https://github.com/KhushalPatel18/MandiVision", live: "https://mandi-vision.vercel.app/" }
     },
     {
         title: "DoubtIQ - AI chatbot",
         category: "Doubt Solving Platform",
-        image: "/project2.png",
+        image: "/project3.png",
         tech: ["React", "Express.js", "MongoDB", "Tailwind CSS"],
         links: { github: "https://github.com/KhushalPatel18/DoubtIQ", live: "https://doubt-iq.vercel.app/" }
-    },
-    {
-        title: "InternNexus",
-        category: "Internship suggestion Platform",
-        image: "/project3.png",
-        tech: ["React", "Python", "Supabase", "Tailwind CSS"],
-        links: { github: "https://github.com/Sneh0510/SIH", live: "https://sih-lyart.vercel.app/" }
     }
 ];
 
@@ -86,6 +86,8 @@ const ProjectCard = ({ project, index }) => {
                     <img
                         src={project.image}
                         alt={project.title}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                     />
                 </div>
